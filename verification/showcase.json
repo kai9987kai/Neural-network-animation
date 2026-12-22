@@ -1,0 +1,21 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "30/1",
+      "duration": "24.000000",
+      "nb_read_frames": "720",
+      "side_data_list": [
+        {}
+      ]
+    }
+  ],
+  "file": "HyperLab-Showcase.mp4",
+  "size": 32967581,
+  "sha256": "6e6005c73bec3f6fa2e165072c4af212029ca5dd6b68f1f6913acee5eae6fbf0"
+}

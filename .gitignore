@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+/HyperLab-Render.mp4
+/HyperLab-Showcase.mp4

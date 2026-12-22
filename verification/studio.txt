@@ -1,0 +1,11 @@
+Chromium 133.0.6943.0 | HyperLab.html | offline
+PASS  Reduced motion starts paused
+PASS  All six scenes are distinct, animate and reproduce restart and first step pixels
+PASS  Palette editing, undo and redo
+PASS  All v3 settings round-trip including custom colours, motion and Unicode seed
+PASS  Invalid settings, arbitrary JSON and malformed colours rejected atomically
+PASS  Exported player loads offline, renders full window, preserves escaped seed and responds to controls
+PASS  Focus view and keyboard exit
+PASS  Eight viewport sizes across all inspector tabs with no horizontal overflow
+PASS  Corrupt local data and blocked storage have usable fallbacks
+Passed 9 studio test groups.

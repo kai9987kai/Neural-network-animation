@@ -1,0 +1,38 @@
+<div class="row">
+  <label for="captureSize">Output size</label>
+  <select id="captureSize">
+    <option value="native">Canvas size</option>
+    <option value="1920">HD · 1920 px long edge</option>
+  </select>
+</div>
+<div id="captureResolution" class="hint"></div>
+<div class="row"><button type="button" id="snapshotPng" class="full">Save PNG</button></div>
+<div class="row">
+  <label for="recordFps">Target rate</label>
+  <select id="recordFps">
+    <option value="30">30 fps</option>
+    <option value="60" selected>60 fps</option>
+  </select>
+</div>
+<div class="row">
+  <label for="recordSeconds">Auto-stop</label>
+  <input type="number" id="recordSeconds" min="0" max="3600" value="0" step="1" aria-describedby="durationHelp">
+  <span id="durationHelp" class="hint">sec · 0 for manual</span>
+</div>
+<div class="row">
+  <label style="flex:1;width:auto;display:flex;align-items:center;gap:8px">
+    <input id="recordSound" type="checkbox" disabled>Include loaded audio
+  </label>
+</div>
+<div id="captureHelp" class="hint">Load an audio file to add a soundtrack. Microphone sound stays out of recordings.</div>
+<div id="captureModeNotice" hidden>
+  <p class="hint">DOM snapshots use Canvas shapes. Switch to Canvas for video.</p>
+  <button id="captureCanvasMode" type="button">Switch to Canvas</button>
+</div>
+<div class="two">
+  <button type="button" id="startRecord" class="primary">Record</button>
+  <button type="button" id="stopRecord" disabled>Stop</button>
+</div>
+<div id="captureInfo" class="hint" role="status"></div>
+<video id="recordPreview" controls playsinline hidden style="width:100%;max-height:24vh;background:#000;border-radius:8px" aria-label="Preview last recording"></video>
+<button id="downloadLast" type="button" class="full" disabled>Download video</button>

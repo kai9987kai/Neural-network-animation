@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Keep the author's v2 reference byte-for-byte, including the original CRLF.
+reference/HyperLab-v2.html -text whitespace=cr-at-eol
+*.mp4 binary
+*.zip binary
+*.jpg binary
+*.part-?? binary

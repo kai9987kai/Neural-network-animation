@@ -1,0 +1,11 @@
+Chromium 133.0.6943.0 | HyperLab.html | offline
+PASS  Native PNG [938, 575] and resampled PNG [1920, 1177]
+PASS  DOM snapshot includes shapes, restores the background and enables switching to Canvas
+PASS  Invalid audio recovery, WAV playback, seeking and energy meter
+      FFprobe vp8 · 71 video frames
+PASS  Timed native recording, preview and download with no audio track while simulated mic is active
+      FFprobe vp8, opus · 56 video frames
+      FFmpeg decoded a non-silent soundtrack (440.0 Hz)
+PASS  Timed HD recording, preview and download with the selected soundtrack
+PASS  File removal, offline operation and no uncaught browser errors
+Passed 6 media test groups.

@@ -1,0 +1,15 @@
+Chromium 133.0.6943.0 | HyperLab.html | offline
+PASS  42 original controls and 38 menu options
+PASS  Bare v2 configuration import
+PASS  Wrapped v2 configuration import
+PASS  JSON download preserves all 20 original settings
+PASS  Session recovery after reload
+PASS  Named preset survives reload and restores configuration
+PASS  RNN, GRU and Hybrid Memory generation and network reset
+PASS  Generation with every legacy grammar, symmetry, background, blend and pointer mode
+PASS  DOM generation, independent caps and Canvas cleanup
+PASS  Pause freezes pixels and Space resumes and pauses rendering
+PASS  PNG snapshots via button and S shortcut
+PASS  C clears an idle scene
+PASS  Offline operation without remote requests or uncaught script errors
+Passed 13 test groups.

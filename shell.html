@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101016">
+<title>HyperLab — Neural Animation Studio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 36" width="39" height="36" aria-hidden="true"><defs><linearGradient id="prism" x1="0" x2="1" y1=".8" y2="0"><stop stop-color="#78deff"/><stop offset=".47" stop-color="#9c8bff"/><stop offset="1" stop-color="#e998ff"/></linearGradient></defs>
+      <g fill="none" stroke="url(#prism)" stroke-linecap="round" stroke-width="3"><path d="M3 23C8 23 9 7 14 7S19 29 24 29 31 13 37 13"/><path d="M3 17C8 17 10 1.8 15 2S20 23 25 23 31 7 37 7" opacity=".8"/><path d="M3 29C8 29 9 13 14 13S19 34 24 34 31 19 37 19" opacity=".82"/></g>
+    </svg>HyperLab
+  </div>
+  <span class="subbrand">Neural Animation Studio</span>
+  <div class="spacer"></div>
+  <button class="icon" id="undo" title="Undo (Ctrl Z)" data-icon="undo" disabled></button>
+  <button class="icon" id="redo" title="Redo (Ctrl Shift Z)" data-icon="redo" disabled></button>
+  <span class="vline"></span>
+  <button id="openPresets" data-icon="bookmark" data-dialog="presets" title="My presets"><span>My presets</span></button>
+  <button class="primary" id="openExport" data-icon="download" data-dialog="export" title="Export"><span>Export</span></button>
+</header>
+<main id="workspace">
+  <section id="studio" aria-label="Animation preview">
+    <div id="app">
+      <canvas id="animationCanvas" aria-label="Generative neural artwork"></canvas>
+      <div id="domLayer" aria-hidden="true"></div>
+      <div class="overlay" id="hud">
+        <div class="stats"><i></i><span id="stateReadout">Live</span><b></b><span><span id="fpsHud">–</span> FPS</span></div>
+        <button id="stopBadge" title="Stop recording" class="rec"><i></i> Stop</button>
+        <div class="spacer"></div>
+        <button class="icon" id="focus" title="Hide controls (H)" data-icon="focus"></button>
+      </div>
+      <div class="overlay" id="caption"><h1 id="sceneTitle">Synaptic Drift</h1>
+        <div class="details"><span data-icon="nodes"></span><span id="netHud"></span><b>·</b><span><span id="shapeHud">0</span> <span id="unit">particles</span></span></div>
+      </div>
+      <button class="icon" id="exitFocus" data-icon="exit" title="Show controls (H)"></button>
+    </div>
+    <div id="transport">
+      <button class="icon primary" id="toggleAnimation" title="Pause (Space)" data-icon="pause"></button>
+      <button class="icon" id="restart" title="Restart with this seed (Home)" data-icon="restart"></button>
+      <button class="icon" id="step" title="Step forward one frame (.)" data-icon="step"></button>
+      <span id="time">00:00<span>.00</span></span>
+      <select id="playSpeed" aria-label="Playback speed" title="Playback speed">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+      </select>
+      <div class="spacer"></div>
+      <button class="flat" data-icon="wave" data-dialog="audio" id="openAudio" title="Audio reactivity"><span>Audio</span></button>
+      <span class="vline"></span>
+      <button class="icon" id="quickSnap" data-icon="camera" title="Save PNG (S)"></button>
+      <button class="icon" id="fullscreenBtn" title="Fullscreen (F)" data-icon="expand"></button>
+      <button class="icon" id="keys" title="Keyboard shortcuts (?)" data-icon="keyboard" data-dialog="shortcuts"></button>
+    </div>
+  </section>
+  <aside id="controls" aria-label="Animation settings">
+    <nav role="tablist" aria-label="Inspector">
+      <button id="sceneTab" role="tab" aria-controls="scene" aria-selected="true" data-icon="layers">Scene</button>
+      <button id="motionTab" role="tab" aria-controls="motion" aria-selected="false" data-icon="motion">Motion</button>
+      <button id="engineTab" role="tab" aria-controls="engine" aria-selected="false" data-icon="chip">Engine</button>
+    </nav>
+    <div id="scrollArea">
+      <section role="tabpanel" id="scene" aria-labelledby="sceneTab">
+        <div class="group">
+          <div class="heading"><h2>Scene presets</h2><button class="link" id="shuffle" title="Mix the scene, palette and seed" data-icon="shuffle">Shuffle</button></div>
+          <div id="scenes"></div>
+          <select hidden id="sceneSelect" aria-label="Scene"><option value="drift">Synaptic Drift</option><option value="orbit">Solar Orbit</option><option value="helix">Double Helix</option><option value="vortex">Rose Vortex</option><option value="terrain">Tidal Terrain</option><option value="classic">Classic Shapes</option></select>
+        </div>
+        <div class="group">
+          <div class="heading"><h2><label for="paletteSelect">Colour palette</label></h2>
+            <select id="paletteSelect" aria-label="Colour palette">
+              <option value="prism">Prism</option><option value="solar">Solar</option><option value="tide">Lagoon</option><option value="rose">Rose</option><option value="mint">Jade</option><option value="ultra">Ultraviolet</option>
+              <option value="neon">Neon</option><option value="pastel">Pastel</option><option value="mono">Monochrome</option><option value="vintage">Vintage</option><option value="aurora">Aurora</option><option value="ember">Ember</option><option value="bio">Bio Lab</option><option value="ice">Ice Glass</option><option value="custom">Custom</option>
+            </select>
+          </div>
+          <div id="swatches"></div>
+          <div class="row"><label for="backgroundSelect">Background</label><select id="backgroundSelect"><option value="cosmos">Midnight</option><option value="deep">Deep space</option><option value="grid">Blueprint grid</option><option value="aurora">Aurora wash</option><option value="void">Minimal void</option></select></div>
+          <div class="row"><label for="blendSelect">Blend mode</label><select id="blendSelect"><option value="screen">Screen</option><option value="lighter" selected>Lighter</option><option value="source-over">Normal</option><option value="overlay">Overlay</option></select></div>
+        </div>
+        <div class="group">
+          <div class="heading"><h2>Appearance</h2><button class="icon mini" id="resetStyle" data-icon="restart" title="Reset appearance to scene defaults"></button></div>
+          <div class="row fieldOnly"><label for="density">Density</label><input id="density" type="range" min="1" max="100" value="67"><output id="densityLabel"></output></div>
+          <div class="row classicOnly"><label for="spawnRate">Spawn rate</label><input id="spawnRate" type="range" min="0" max="90" value="8"><output id="spawnRateLabel"></output></div>
+          <div class="row"><label for="glowStrength">Glow</label><input id="glowStrength" type="range" min="0" max="40" step="1" value="22"><output id="glowLabel"></output></div>
+          <div class="row"><label for="linkStrength">Links</label><input id="linkStrength" type="range" min="0" max="1" step="0.01" value="0.56"><output id="linkLabel"></output></div>
+          <div class="row"><label for="trailStrength">Trails</label><input id="trailStrength" type="range" min="0" max="0.96" step="0.01" value="0.1"><output id="trailLabel"></output></div>
+        </div>
+        <div class="group">
+          <div class="heading"><h2><label for="seedInput">Neural seed</label></h2>
+          <button class="link" id="randomSeed" data-icon="dice" title="Generate a new seed">Randomise</button></div>
+          <input id="seedInput" class="full" type="text" maxlength="256" autocomplete="off" spellcheck="false" value="Aether" placeholder="Enter a seed">
+        </div>
+      </section>
+      <section role="tabpanel" id="motion" aria-labelledby="motionTab" hidden>
+        <div class="group">
+          <div class="heading"><h2>Movement</h2><button class="icon mini" id="resetMotion" data-icon="restart" title="Reset motion"></button></div>
+          <div class="row"><label for="scrollSpeed" id="speedTitle">Scroll speed</label><input id="scrollSpeed" type="range" min="0" max="12" step="0.1" value="0.6"><output id="scrollSpeedLabel"></output></div>
+          <div class="row"><label for="flowStrength">Flow field</label><input id="flowStrength" type="range" min="0" max="3" step="0.05" value="1"><output id="flowLabel"></output></div>
+          <div class="row classicOnly"><label for="decay">Opacity decay</label><input id="decay" type="range" min="0" max="0.030" step="0.0005" value="0.005"><output id="decayLabel"></output></div>
+          <div class="row"><label for="mouseMode">Pointer force</label><select id="mouseMode"><option value="none">None</option><option value="neural">Neural input</option><option value="attract">Attract</option><option value="repel">Repel</option><option value="orbit">Orbit</option></select></div>
+          <p class="hint" id="pointerHint">Select a force, then move or drag across the preview. Neural input sends coordinates to the network without applying a force.</p>
+          <div class="row fieldOnly"><label for="zoom">Zoom</label><input id="zoom" min="50" max="200" step="1" type="range" value="100"><output id="zoomLabel"></output></div>
+          <div class="row fieldOnly"><label for="rotation">Rotation</label><input id="rotation" min="-180" max="180" step="1" type="range" value="0"><output id="rotationLabel"></output></div>
+        </div>
+        <div class="group">
+          <div class="heading"><h2>Modulation</h2><button class="icon mini" data-icon="wave" title="Audio settings" data-dialog="audio"></button></div>
+          <div class="row"><label for="lfoTarget">Pulse target</label><select id="lfoTarget"><option value="none">Off</option><option value="glow">Glow</option><option value="links">Links</option><option value="time">Speed</option><option value="temperature">Temperature</option></select></div>
+          <div class="row"><label for="lfoPeriod">Cycle</label><input id="lfoPeriod" type="range" min="1" max="30" step="0.5" value="6"><output id="periodLabel"></output></div>
+          <div class="row"><label for="lfoAmount">Depth</label><input id="lfoAmount" type="range" min="0" max="100" value="60"><output id="lfoLabel"></output></div>
+          <canvas id="modGraph" width="580" height="128" aria-label="Pulse over one cycle"></canvas>
+          <p class="hint">Choose a target to make it rise and fall around its current value. The cycle follows playback time.</p>
+        </div>
+      </section>
+      <section role="tabpanel" id="engine" aria-labelledby="engineTab" hidden>
+        <div class="group">
+          <div class="heading"><h2>Neural engine</h2><button class="link" id="resetNetwork" data-icon="restart" title="Re-initialise neural weights and memory">Reset NN</button></div>
+          <div class="row"><label for="networkSelect">Network</label><select id="networkSelect"><option value="gru">GRU-Attention</option><option value="rnn">Classic RNN</option><option value="hybrid">Hybrid Memory</option></select></div>
+          <div class="row"><label for="hiddenSizeSelect">Hidden size</label><select id="hiddenSizeSelect"><option>16</option><option selected>32</option><option>64</option></select></div>
+          <div class="row"><label for="temperature">Temperature</label><input id="temperature" type="range" min="0.1" max="3.5" step="0.05" value="1"><output id="tempLabel"></output></div>
+          <div class="readout">Hidden activations<span id="memory"></span></div>
+          <canvas id="scope" width="580" height="160" aria-label="Current hidden state by neural unit"></canvas>
+          <p class="hint">Seeded, untrained networks drive the visuals. Taller bars show stronger activations. Purple is positive and cyan is negative.</p>
+        </div>
+        <div class="group">
+          <div class="heading"><h2>Renderer</h2></div>
+          <div class="row"><label for="modeSelect">Mode</label><select id="modeSelect"><option value="canvas">Canvas</option><option value="dom">DOM (classic)</option></select></div>
+          <div class="row"><label for="quality">Resolution</label><select id="quality"><option value="auto">Auto</option><option value="0.65">Eco · 0.65×</option><option value="1">Standard · 1×</option><option value="2">High · 2×</option></select></div>
+          <div class="readout"><span id="resolution"></span><span id="pixelRatio"></span></div>
+          <button id="clearCanvas" class="full" data-icon="clear">Clear canvas</button>
+        </div>
+        <div class="group">
+          <div class="heading"><h2>Scrolling shapes</h2></div>
+          <button class="full fieldOnly" id="classicBtn" data-icon="shapes">Switch to Classic</button>
+          <div class="classicOnly">
+            <div class="row"><label for="bloom">Glow pass</label><select id="bloom"><option value="batch">Whole scene</option><option value="each">Per shape (v2)</option></select></div>
+            <div class="row"><label for="emitter">Spawn area</label><select id="emitter"><option value="scatter">Full canvas</option><option value="edge">Right edge</option><option value="band">Original offstage</option></select></div>
+            <div class="row"><label for="grammarSelect">Grammar</label><select id="grammarSelect"><option value="all">All shapes</option><option value="neurons">Neurons only</option><option value="geometry">Geometry</option><option value="glyphs">Glyphs / symbols</option><option value="wires">Wires + nodes</option></select></div>
+            <div class="row"><label for="symmetrySelect">Symmetry</label><select id="symmetrySelect"><option value="none">None</option><option value="mirror-y">Vertical mirror</option><option value="mirror-x">Horizontal mirror</option><option value="quad">Quad mirror</option><option value="kaleido">Kaleidoscope</option></select></div>
+            <div class="row"><label for="maxShapes">Max shapes</label><input id="maxShapes" type="number" min="10" max="5000" value="300"></div>
+            <div class="row"><label for="shapeCap">Safety cap</label><input id="shapeCap" type="number" min="1" max="5000" value="300"></div>
+            <p class="hint">The lower of the two limits applies. Changing the grammar or symmetry regenerates the scene. Original offstage spawning can leave the preview empty at low speeds.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </aside>
+</main>
+<dialog id="presets">
+  <div class="heading"><h2>My presets</h2><button class="icon close" data-icon="close" title="Close"></button></div>
+  <div class="row"><input type="text" id="presetName" maxlength="60" placeholder="Preset name" aria-label="Preset name"><button class="primary" id="savePreset" data-icon="bookmark">Save</button></div>
+  <div id="presetList"></div>
+  <div class="two">
+    <button id="importConfig" data-icon="upload">Import JSON</button>
+    <button id="exportConfig" data-icon="download">Export JSON</button>
+  </div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <p class="hint" id="storageInfo">Presets are saved in this browser. Export JSON to keep a portable copy. HyperLab v2 files open in Classic.</p>
+</dialog>
+<dialog id="audio">
+  <div class="heading"><h2>Audio reactivity</h2><button class="icon close" data-icon="close" title="Close"></button></div>
+  <div class="readout">Audio energy<span id="audioHud">0.00</span></div>
+  <meter id="energy" min="0" max="1" value="0" aria-label="Audio energy"></meter>
+  <!--AUDIO-->
+</dialog>
+<dialog id="export">
+  <div class="heading"><h2>Export</h2><button class="icon close" data-icon="close" title="Close"></button></div>
+  <!--MEDIA-->
+  <div class="web">
+    <button class="full" id="savePlayer" data-icon="code">Save animated HTML</button>
+    <p class="hint">A standalone, full-window player with this seed and settings. The animation starts from the beginning, without audio.</p>
+  </div>
+</dialog>
+<dialog id="shortcuts">
+  <div class="heading"><h2>Keyboard shortcuts</h2><button class="icon close" data-icon="close" title="Close"></button></div>
+  <div id="shortcutList"></div>
+</dialog>
+<div id="status" role="status" aria-live="polite"></div>
+<script id="embedded" type="application/json">null</script>
+<script>
+(function(){
+'use strict';
+/*SCRIPTS*/
+})();
+</script>
+</body>
+</html>
